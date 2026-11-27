@@ -7,8 +7,8 @@
  */
 
 export const brand = {
-  /** Confirmed by the client 2026-11-26. */
-  name: 'Between Pines',
+  /** Confirmed by the client 2026-11-27 (was Between Pines). */
+  name: 'On Cabin Time',
   /** PLACEHOLDER — set to an image path (e.g. '/images/brand/logo.svg') once a logo exists. */
   logoSrc: null as string | null,
   isPlaceholder: false,

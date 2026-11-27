@@ -10,7 +10,7 @@ Update this file at the end of every phase.
 - Build **one section at a time**; stop for approval after each. Don't redesign approved sections.
 - No invented facts, amenities, prices, policies, availability, confirmations or payments.
 - Photos: the hosts' Airbnb listing photos, downloaded 2026-11-26 at the client's request → `public/images/listing/` (28 files, catalogued in `src/content/images.ts → library`). No fictional or reference-template photography.
-- Brand name: **Between Pines** (confirmed 2026-11-26). Logo is still a text wordmark (`src/content/property.ts → brand.logoSrc`).
+- Brand name: **On Cabin Time** (confirmed 2026-11-27; was "Between Pines" from 2026-11-26). Logo is still a text wordmark (`src/content/property.ts → brand.logoSrc`).
 - Canadian English. Tone: warm, peaceful, intentional, understated.
 - Exact address / map pin never published.
 
@@ -134,7 +134,7 @@ Fonts self-hosted via `@fontsource` (Poppins, Instrument Serif, DM Serif Display
 
 ## 10. Open questions for the client
 
-- Logo (brand name confirmed: Between Pines).
+- Logo (brand name confirmed: On Cabin Time).
 - Booking engine / PMS to connect.
 - Cold plunge season dates.
 - Confirm before use: photos showing a barbecue, outdoor projector lounge, yoga mats and a food board (not on the verified amenity list — flagged `needsConfirmation` in `images.ts`).
@@ -280,3 +280,7 @@ Measured every section at 375px in both sites and aligned ours:
 - Hosts to confirm: cold plunge season, e-mail / phone, social accounts, the four flagged photos (barbecue, projector lounge, yoga mats, food board), and where the "Meet the hosts" story should go.
 - Copy: the brief's "winter tyres" and "rubbish" are kept as written; Canadian usage is usually "tires" and "garbage" — client to decide.
 - Optional: serve photos as WebP/AVIF (e.g. via the host's image CDN) — the 1440px JPEGs are 0.4–0.7 MB each.
+
+### Brand rename (2026-11-27)
+
+- Client renamed the brand from "Between Pines" to **On Cabin Time**: `brand.name` in `src/content/property.ts` (nav wordmark, intro heading, footer wordmark) plus page title, social preview tags and structured data in `index.html`.
