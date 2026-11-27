@@ -28,7 +28,7 @@ export function Intro() {
               delay={0}
               stagger={0.012}
               parts={statement}
-              className="text-[32px] leading-none font-light tracking-[-0.04em] text-lichen desktop:text-[48px]"
+              className="text-[32px] leading-[1.1] font-light tracking-[-0.04em] text-lichen desktop:text-[48px] desktop:leading-none"
             />
           <motion.p
             initial={reduce ? false : { opacity: 0, y: 16, filter: 'blur(8px)' }}
