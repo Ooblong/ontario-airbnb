@@ -53,6 +53,8 @@ export function Navigation() {
   }
 
   const pill = scrolled && !menuOpen
+  /** Phone bar ink: reference turns the bar solid mist with forest logo + icon once scrolled. */
+  const phoneInk = pill ? 'forest' : 'mist'
 
   return (
     <header className="fixed inset-x-0 top-0 z-50">
@@ -93,12 +95,12 @@ export function Navigation() {
       {/* ——— Phone ——— */}
       <nav aria-label="Main" className="tablet:hidden">
         <div
-          className={`relative z-10 flex h-16 items-center justify-between pr-2.5 pl-5 transition-colors duration-500 ${
-            pill ? 'bg-forest/70 backdrop-blur-[6px]' : 'bg-transparent'
+          className={`relative z-10 flex h-16 items-center justify-between pr-2.5 pl-5 transition-colors duration-[400ms] ease-out ${
+            pill ? 'bg-mist' : 'bg-transparent'
           }`}
         >
           <a href="#home" aria-label={`${brand.name} — home`} onClick={() => setMenuOpen(false)}>
-            <BrandMark className="block text-[28px] text-mist" />
+            <BrandMark className={`block text-[32px] transition-colors duration-[400ms] ease-out ${phoneInk === 'forest' ? 'text-forest' : 'text-mist'}`} />
           </a>
           <button
             ref={toggleRef}
@@ -110,14 +112,14 @@ export function Navigation() {
             className="relative h-11 w-11 rounded-full"
           >
             <span
-              className={`absolute left-3 h-0.5 w-5 rounded-[10px] bg-mist transition-transform duration-300 ${
+              className={`absolute left-3 h-0.5 w-5 rounded-[10px] transition-[transform,top,background-color] duration-300 ${
                 menuOpen ? 'top-[21px] rotate-45' : 'top-4'
-              }`}
+              } ${menuOpen ? 'bg-[#999]' : phoneInk === 'forest' ? 'bg-forest' : 'bg-mist'}`}
             />
             <span
-              className={`absolute left-3 h-0.5 w-5 rounded-[10px] bg-mist transition-transform duration-300 ${
+              className={`absolute left-3 h-0.5 w-5 rounded-[10px] transition-[transform,top,background-color] duration-300 ${
                 menuOpen ? 'top-[21px] -rotate-45' : 'top-[27px]'
-              }`}
+              } ${menuOpen ? 'bg-[#999]' : phoneInk === 'forest' ? 'bg-forest' : 'bg-mist'}`}
             />
           </button>
         </div>
@@ -133,20 +135,20 @@ export function Navigation() {
               transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-x-0 top-0 bg-moss pt-16"
             >
-              <ul className="flex flex-col items-center gap-5 pt-[60px] pb-16">
+              <ul className="flex flex-col items-center gap-5 pt-[100px] pb-[100px]">
                 {navLinks.map((link) => (
                   <li key={link.href}>
                     <a
                       href={link.href}
                       onClick={() => setMenuOpen(false)}
-                      className="text-[15px] font-light tracking-[-0.02em] text-mist"
+                      className="block text-[14px] leading-[1.4] font-light tracking-[-0.02em] text-white"
                     >
                       {link.label}
                     </a>
                   </li>
                 ))}
               </ul>
-              <div className="flex justify-center pb-[60px]">
+              <div className="flex justify-center pb-[88px]">
                 <BookStayButton onClick={handleBook} />
               </div>
             </motion.div>
