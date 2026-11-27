@@ -60,7 +60,7 @@ export function AnimatedHeading({
         <span
           key={pi}
           aria-hidden="true"
-          className={part.serif ? 'font-serif font-normal' : part.bold ? 'font-bold' : undefined}
+          className={part.serif ? 'font-serif font-normal italic' : part.bold ? 'font-bold' : undefined}
         >
           {part.breakBefore && <br />}
           {part.text.split(' ').map((word, wi, words) => (
