@@ -81,7 +81,7 @@ function Title() {
         delay={0}
         stagger={0.02}
         parts={[{ text: 'Made for slowing down.' }]}
-        className="font-serif text-[36px] leading-none font-normal tracking-[-0.04em] text-black italic desktop:text-[48px]"
+        className="font-serif text-[36px] leading-none font-normal tracking-[-0.04em] text-black desktop:text-[48px]"
       />
       <span aria-hidden="true" className="h-px w-[135px] bg-[#889883]" />
     </div>
@@ -100,7 +100,7 @@ function Card({ feature, variant, className = '' }: { feature: Feature; variant:
       </div>
       <div className={slide ? 'flex flex-row items-start justify-between gap-[85px]' : 'flex flex-col'}>
         <h3
-          className={`font-serif leading-[1.4] font-normal tracking-[-0.04em] text-moss italic ${
+          className={`font-serif leading-[1.4] font-normal tracking-[-0.04em] text-moss ${
             slide ? 'w-[298px] shrink-0 text-[26px] desktop:text-[32px]' : 'text-[24px] tablet:text-[26px]'
           }`}
         >

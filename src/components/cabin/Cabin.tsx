@@ -109,7 +109,7 @@ function Card({ card }: { card: CabinCard }) {
     >
       <div className="flex flex-col gap-8 px-2 pb-4 tablet:px-4 desktop:w-[415px] desktop:shrink-0 desktop:px-0 desktop:pt-10 desktop:pb-0">
         <div className="flex flex-col gap-6">
-          <h3 className="font-serif text-[36px] leading-none tracking-[-0.04em] text-forest italic desktop:text-[48px]">
+          <h3 className="font-serif text-[36px] leading-none tracking-[-0.04em] text-forest desktop:text-[48px]">
             {card.title}
           </h3>
           <p className="text-[18px] leading-[1.2] font-light tracking-[-0.04em] text-[#5d7656] tablet:text-[20px] desktop:text-[24px]">
