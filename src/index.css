@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+/* Design tokens — measured from the primary reference (see PROJECT.md §3). */
+@theme {
+  --color-forest: #2b3329;
+  --color-moss: #34542c;
+  --color-mist: #eef1ed;
+  --color-sage: #8e9f89;
+  --color-lichen: #c7cfc4;
+  --color-ink: #2a3228;
+
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-display: 'DM Serif Display', ui-serif, Georgia, serif;
+
+  /* Reference breakpoints: phone < 800, tablet 800–1199, desktop ≥ 1200 */
+  --breakpoint-tablet: 50rem;
+  --breakpoint-desktop: 75rem;
+
+  --container-content: 1110px;
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-forest text-mist font-sans antialiased;
+    font-weight: 300;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lichen);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: var(--color-lichen);
+    color: var(--color-forest);
+  }
+}
+
+@utility container-content {
+  width: min(var(--container-content), calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Nav link "roll" hover — two stacked copies of the label, like the reference. */
+@utility roll {
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 1.4em;
+  line-height: 1.4em;
+  & > span {
+    transition: transform 0.45s var(--ease-soft);
+  }
+  &:hover > span,
+  &:focus-visible > span {
+    transform: translateY(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
